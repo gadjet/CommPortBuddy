@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>ComPortBuddy</AssemblyName>
+    <RootNamespace>ComPortBuddy</RootNamespace>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <ApplicationIcon>Assets\ComPortBuddy.ico</ApplicationIcon>
+    <Version>1.0.0</Version>
+    <Product>ComPort Buddy</Product>
+    <Description>Windows 11 Desktop Widget for monitoring active USB &amp; Serial COM ports</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+    <EmbeddedResource Include="Assets\ComPortBuddy.ico" />
+    <Resource Include="Assets\ComPortBuddy.png" />
+  </ItemGroup>
+
+</Project>

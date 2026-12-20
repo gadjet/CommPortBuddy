@@ -1,0 +1,97 @@
+<Window x:Class="ComPortBuddy.Views.ToastWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ComPort Buddy Notification"
+        Width="336"
+        SizeToContent="Height"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ShowActivated="False"
+        ResizeMode="NoResize">
+
+    <Border Margin="10"
+            CornerRadius="12"
+            Background="#F0161B24"
+            BorderThickness="1.2"
+            x:Name="CardBorder"
+            Cursor="Hand"
+            MouseLeftButtonUp="CardBorder_MouseLeftButtonUp">
+        <Border.BorderBrush>
+            <SolidColorBrush x:Name="AccentBorderBrush" Color="#5510B981"/>
+        </Border.BorderBrush>
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="16" ShadowDepth="4" Direction="270" Color="#000000" Opacity="0.55"/>
+        </Border.Effect>
+
+        <Grid Margin="14,11">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Status Pill / COM Badge -->
+            <Border x:Name="PortBadge"
+                    Grid.Column="0"
+                    CornerRadius="8"
+                    Padding="10,6"
+                    Margin="0,0,12,0"
+                    VerticalAlignment="Center"
+                    Background="#2410B981"
+                    BorderBrush="#6610B981"
+                    BorderThickness="1">
+                <TextBlock x:Name="PortText"
+                           Text="COM7"
+                           FontFamily="Cascadia Mono, Consolas, Segoe UI"
+                           FontWeight="Bold"
+                           FontSize="13.5"
+                           Foreground="#34D399"/>
+            </Border>
+
+            <!-- Description -->
+            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                <TextBlock x:Name="EventHeaderText"
+                           Text="USB SERIAL CONNECTED"
+                           FontSize="10"
+                           FontWeight="SemiBold"
+                           Foreground="#94A3B8"
+                           Margin="0,0,0,2"/>
+                <TextBlock x:Name="DeviceTitleText"
+                           Text="Espressif ESP32 USB JTAG/Serial"
+                           FontSize="12.5"
+                           FontWeight="SemiBold"
+                           Foreground="#F1F5F9"
+                           TextTrimming="CharacterEllipsis"/>
+                <TextBlock x:Name="HintText"
+                           Text="Click to copy COM7"
+                           FontSize="10.5"
+                           Foreground="#64748B"
+                           Margin="0,2,0,0"/>
+            </StackPanel>
+
+            <!-- Dismiss Button -->
+            <Button Grid.Column="2"
+                    Content="✕"
+                    Width="22"
+                    Height="22"
+                    VerticalAlignment="Top"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    Foreground="#64748B"
+                    FontSize="11"
+                    Cursor="Hand"
+                    Click="CloseButton_Click">
+                <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="5">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Button.Template>
+            </Button>
+        </Grid>
+    </Border>
+</Window>
