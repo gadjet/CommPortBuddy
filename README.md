@@ -20,8 +20,8 @@ A lightweight native Windows 11 desktop widget (C# / WPF) that monitors active U
 - <img width="1117" height="726" alt="image" src="https://github.com/user-attachments/assets/d26131b4-b72b-4dff-9c7e-26361afeb648" />
 
   - Click **`>_`** on any port card (or right-click → *Open Smart Serial Monitor…*) to view live serial output without pulsing `DTR`/`RTS` on connect.
-  - **`⚡ Yield on Unfocus` (Default)**: Streams while the terminal is focused and **immediately releases the COM port** the moment you click away into Arduino IDE, VS Code, or another app—guaranteeing zero port conflicts when uploading firmware. Click back on the terminal to resume automatically.
-  - **`📌 Keep Open` Mode**: Streams continuously in the background while working in other windows, and automatically yields if a firmware uploader (`esptool`, `avrdude`, `bossac`, `openocd`, `picotool`) launches, auto-reconnecting once flashing finishes.
+  - **`📌 Keep Open` (Default)**: Streams continuously in the background while working in other windows, and automatically yields if a firmware uploader (`esptool`, `avrdude`, `bossac`, `openocd`, `picotool`) launches, auto-reconnecting once flashing finishes.
+  - **`⚡ Yield on Unfocus`**: Streams while the terminal is focused and **immediately releases the COM port** the moment you click away into Arduino IDE, VS Code, or another app—guaranteeing zero port conflicts when uploading firmware. Click back on the terminal to resume automatically.
   - Includes per-board remembered baud rates (`9600`–`2000000`, default `115200`), millisecond timestamps (`🕒`), ANSI log cleaning for ESP-IDF, command sending with Up/Down history, `DTR`/`RTS` toggles, and a **`⟳ Reset`** pulse button.
 - **Decluttered View**: Separates **USB Serial Devices** from **System & Bluetooth Ports** (collapsible drawer).
 - **1-Click Clipboard Copy**: Click any port card (or toast / system tray item) to copy `COMx` straight to your clipboard.
